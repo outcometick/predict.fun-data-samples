@@ -12,7 +12,7 @@ by range.
 > This is a **separate venue** from Polymarket, with a different settlement
 > source. It is collected and sold independently and is never mixed into our
 > Polymarket dataset. For that one, see
-> [`polymarket-data-samples`](https://github.com/outcometick/polymarket-tick-data-samples).
+> [`polymarket-data-samples`](https://github.com/outcometick/polymarket-data-samples).
 >
 > 本数据集与 Polymarket 是**不同场子、不同结算源**，独立采集、独立出售，绝不与
 > Polymarket 数据混装。
