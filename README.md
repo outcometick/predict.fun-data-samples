@@ -43,7 +43,7 @@ by range.
 ## Samples / 样例
 
 **[Download the sample bundle](https://github.com/outcometick/predict.fun-data-samples/releases/latest/download/predict-fun-data-samples.tar.gz)**
-— one real, unmodified UTC day (**2026-11-29**) of the BTC 5-minute series plus
+— one real, unmodified UTC day (**2026-11-30**) of the BTC 5-minute series plus
 the settlement price feed, the full market/settlement table and one kline period.
 
 The same sample day, together with the Polymarket one, is also on
@@ -73,24 +73,24 @@ It unpacks to `predict-fun-data-samples/`, laid out exactly like the paid
 archive, so it replays directly:
 
 ```bash
-# The order book is unthrottled from 2026-08-25 — 1,626,673 full snapshots in this
+# The order book is unthrottled from 2026-08-25 — 1,744,289 full snapshots in this
 # one day — so give the replay room. The default Node heap is not enough.
 NODE_OPTIONS=--max-old-space-size=8192 ot run . --data ./predict-fun-data-samples
 ```
 
 | file (inside the bundle) | rows | what |
 |---|---|---|
-| `data/predict-fun/prices/BTCUSDT/BTCUSDT-feed1-predict-prices-2026-11-29.csv.gz` | 85,867 | settlement price ticks |
-| `data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-11-29.jsonl.gz` | 1,626,673 | order-book snapshots, unthrottled |
-| `data/predict-fun/markets/predict-markets-2026-11-29.jsonl.gz` | 1,245 | every market that day (all assets and intervals) with strike + settlement price |
-| `data/predict-fun/klines/BTCUSDT/1m/BTCUSDT-feed1-1m-2026-11-29.csv.gz` | 1,440 | 1-minute klines (one of 13 periods in the full set) |
+| `data/predict-fun/prices/BTCUSDT/BTCUSDT-feed1-predict-prices-2026-11-30.csv.gz` | 85,812 | settlement price ticks |
+| `data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-11-30.jsonl.gz` | 1,744,289 | order-book snapshots, unthrottled |
+| `data/predict-fun/markets/predict-markets-2026-11-30.jsonl.gz` | 1,245 | every market that day (all assets and intervals) with strike + settlement price |
+| `data/predict-fun/klines/BTCUSDT/1m/BTCUSDT-feed1-1m-2026-11-30.csv.gz` | 1,440 | 1-minute klines (one of 13 periods in the full set) |
 
-The order book has been unthrottled since 2026-08-25: this day carries 1,626,673
+The order book has been unthrottled since 2026-08-25: this day carries 1,744,289
 snapshots for BTC-5M, against 68,398 on a throttled day. The whole day was
 collected after the `provider` fix went live (2026-09-05), so that column is
 correct as captured, not corrected after the fact.
 
-盘口自 2026-08-25 起不再限流：本样例日仅 BTC-5M 就有 1,626,673 条快照，而限流时期的
+盘口自 2026-08-25 起不再限流：本样例日仅 BTC-5M 就有 1,744,289 条快照，而限流时期的
 日子只有 68,398 条。整个样例日都是在 `provider` 修复上线（2026-09-05）之后采集的，
 因此这一列是采集时就正确的，不是事后修正的。
 
@@ -112,12 +112,12 @@ price stream we sell is the one those numbers came from — so that is what this
 check asks: **does our archived tick at those exact seconds reproduce the
 venue's published prices?**
 
-On 2026-11-29, across the 291 BTC 5-minute markets in the sample:
+On 2026-11-30, across the 291 BTC 5-minute markets in the sample:
 
 | | count | result |
 |---|---|---|
-| boundary seconds we hold a tick for | 567 | **567 of 567 reproduce the venue's published price** |
-| boundary seconds absent from our feed | 15 | not independently provable — reported as undetermined |
+| boundary seconds we hold a tick for | 566 | **566 of 566 reproduce the venue's published price** |
+| boundary seconds absent from our feed | 16 | not independently provable — reported as undetermined |
 
 Prices are compared at the precision the venue itself printed. Our files carry
 the full float64 expansion (`64944.024999999994`), the venue prints the same
@@ -127,7 +127,7 @@ Settlement is then plain arithmetic on the same file, with one wrinkle worth
 knowing before you score anything: a slot that closes exactly where it opened is
 **a push, not an Up win** — the venue resolves both sides as won and returns the
 stakes. So `end_price > start_price` → Up, `end_price < start_price` → Down,
-`end_price == start_price` → push. That day: **145 Up, 145 Down and 1 push**.
+`end_price == start_price` → push. That day: **151 Up, 138 Down and 2 pushes**.
 Another one: on 2026-08-25, `btc-updown-5m-1787649300` opened and closed at
 `79844.005` and was resolved as one.
 
@@ -141,15 +141,15 @@ Both venues' settlement rules, side by side, are in the
 数据而言真正要紧的是：**我们卖的这条价格流，是不是它结算时用的那条**。所以这里核对的
 是「我方在那两个精确秒归档的 tick，能否复现场方发布的价格」。
 
-2026-11-29 当天样例中的 291 个 BTC 5 分钟局：我方持有边界秒 tick 的 **567 个，
-567/567 全部与场方发布价一致**；另有 15 个边界秒不在我方 feed 中，按不可独立证明
+2026-11-30 当天样例中的 291 个 BTC 5 分钟局：我方持有边界秒 tick 的 **566 个，
+566/566 全部与场方发布价一致**；另有 16 个边界秒不在我方 feed 中，按不可独立证明
 处理、不作判定。比较按场方自己打印的精度进行——我方文件存的是 float64 的完整展开
 （`64944.024999999994`），场方打印为 `64944.025`，二者是同一个数、不是分歧。
 
 结算本身可直接在同一文件上算，但计分前有一处需要留意：收在起点价上的局是**平局
 退款（push），不算 Up 赢**——场方会把两边都判为赢、本金退回。即
 `end_price > start_price` → Up，`end_price < start_price` → Down，
-`end_price == start_price` → push。当天为 **145 Up / 145 Down / 1 push**。
+`end_price == start_price` → push。当天为 **151 Up / 138 Down / 2 push**。
 再举一例：2026-08-25 的 `btc-updown-5m-1787649300` 开收都是 `79844.005`，
 被判为 push。
 
@@ -181,20 +181,20 @@ The published audit: https://outcometick.com/predict-fun-settlement-audit
 
 ## Data quality on the sample day / 样例当天的数据质量
 
-- Settlement feed: **85,867 of the day's 86,400 seconds (99.4%)** carried a
+- Settlement feed: **85,812 of the day's 86,400 seconds (99.3%)** carried a
   report, with **no gap longer than 4 seconds** across the whole 24 hours.
-- Order book: 1,626,673 snapshots for BTC-5M alone, unthrottled.
+- Order book: 1,744,289 snapshots for BTC-5M alone, unthrottled.
 - Capture latency for the order book, measured on this day:
-  **p50 59 ms, p95 114 ms** (`recv_ms − update_ts_ms`).
+  **p50 57 ms, p95 104 ms** (`recv_ms − update_ts_ms`).
 - Collection point sits next to the venue's own infrastructure in Tokyo.
 
 You can check the feed-continuity claim yourself: `publish_time` in the price
 file is a unix second, so the gap distribution is computable straight from the
 sample.
 
-结算价流当天覆盖 86,400 秒中的 **85,867 秒（99.4%）**，**最大间隔 4 秒**；仅
-BTC-5M 一个系列就有 1,626,673 条盘口快照（未限流）；盘口采集延迟当日实测
-**p50 59 毫秒、p95 114 毫秒**（`recv_ms − update_ts_ms`）；采集点部署在东京，紧邻
+结算价流当天覆盖 86,400 秒中的 **85,812 秒（99.3%）**，**最大间隔 4 秒**；仅
+BTC-5M 一个系列就有 1,744,289 条盘口快照（未限流）；盘口采集延迟当日实测
+**p50 57 毫秒、p95 104 毫秒**（`recv_ms − update_ts_ms`）；采集点部署在东京，紧邻
 场方基础设施。价格文件的 `publish_time` 是 unix 秒，间隔分布可直接从样例自行核算。
 
 ## Known limits — stated up front / 已知限制（先说清楚）

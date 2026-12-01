@@ -1,42 +1,42 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "venue": "predict",
-  "note": "free sample: one real unmodified UTC day (2026-11-29), laid out exactly as the paid archive is",
+  "note": "free sample: one real unmodified UTC day (2026-11-30), laid out exactly as the paid archive is",
   "bundle": {
     "name": "predict-fun-data-samples.tar.gz",
     "topLevelDir": "predict-fun-data-samples",
-    "bytes": 100704863,
-    "sha256": "4fe2d84bd93e270b9b2e117c802c0fae3bb02203fd6b5b5bf56d65c82296b8f2",
+    "bytes": 120205919,
+    "sha256": "c6a3c78ac2fc382d6559274d30616091c727fde1e8ee63331aafede09076504f",
     "url": "https://github.com/outcometick/predict.fun-data-samples/releases/latest/download/predict-fun-data-samples.tar.gz"
   },
   "files": [
     {
-      "path": "data/predict-fun/prices/BTCUSDT/BTCUSDT-feed1-predict-prices-2026-11-29.csv.gz",
-      "name": "BTCUSDT-feed1-predict-prices-2026-11-29.csv.gz",
-      "rows": 85867,
-      "bytes": 863457,
-      "sha256": "a7051839c50dcef9dc6f284a0bc6e4f66b580c6694a4b204057fbdcfa94d50db"
+      "path": "data/predict-fun/prices/BTCUSDT/BTCUSDT-feed1-predict-prices-2026-11-30.csv.gz",
+      "name": "BTCUSDT-feed1-predict-prices-2026-11-30.csv.gz",
+      "rows": 85812,
+      "bytes": 905290,
+      "sha256": "339a9105c1f9e95fce6474f5bf0be46469ed96d9b40246d231651d6c56c49b27"
     },
     {
-      "path": "data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-11-29.jsonl.gz",
-      "name": "BTC-5M-predict-orderbook-2026-11-29.jsonl.gz",
-      "rows": 1626673,
-      "bytes": 101779052,
-      "sha256": "f8c69fd1b0e0a5a5fd29da8a2047cc90d099ffbc738f161189c42dc31c7c4865"
+      "path": "data/predict-fun/orderbook/BTC-5M/BTC-5M-predict-orderbook-2026-11-30.jsonl.gz",
+      "name": "BTC-5M-predict-orderbook-2026-11-30.jsonl.gz",
+      "rows": 1744289,
+      "bytes": 121209117,
+      "sha256": "3337d96c9d4ed93168804054158c59f1459499e4458d2b8c003dc34e1f28a929"
     },
     {
-      "path": "data/predict-fun/markets/predict-markets-2026-11-29.jsonl.gz",
-      "name": "predict-markets-2026-11-29.jsonl.gz",
+      "path": "data/predict-fun/markets/predict-markets-2026-11-30.jsonl.gz",
+      "name": "predict-markets-2026-11-30.jsonl.gz",
       "rows": 1245,
-      "bytes": 71238,
-      "sha256": "9fc46fb584c77b139a3ba432f24d6c1f0d727c7fb2ada9f3357b97d62f8303e1"
+      "bytes": 71353,
+      "sha256": "15b8fb5cbcbb8a7d570200069a807762029b02fd7c00d9af4b6ca95f22df4fd7"
     },
     {
-      "path": "data/predict-fun/klines/BTCUSDT/1m/BTCUSDT-feed1-1m-2026-11-29.csv.gz",
-      "name": "BTCUSDT-feed1-1m-2026-11-29.csv.gz",
+      "path": "data/predict-fun/klines/BTCUSDT/1m/BTCUSDT-feed1-1m-2026-11-30.csv.gz",
+      "name": "BTCUSDT-feed1-1m-2026-11-30.csv.gz",
       "rows": 1440,
-      "bytes": 21886,
-      "sha256": "b4b8b1dde45868df2745f69cf1e726716c87eb80b820a2c26d6b5a15b29d0bd9"
+      "bytes": 23607,
+      "sha256": "b8676d6d6d7d70e29db73ad2e311c4ce2121918cfa24cd0b660478153e092ccd"
     }
   ]
 }
